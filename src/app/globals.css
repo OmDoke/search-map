@@ -46,6 +46,23 @@ html:not([data-lang="mr"]) .mr-only {
   display: none;
 }
 
+button,
+select,
+summary,
+[role="button"],
+[role="option"],
+input[type="checkbox"],
+input[type="radio"],
+label:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-saffron);
   outline-offset: 2px;
