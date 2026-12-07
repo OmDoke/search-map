@@ -9,6 +9,8 @@ const ACTIVITY: Record<string, string> = {
   trek: "Trek the main trail, carry 2L water and snacks",
   heritage: "Explore the caves and carvings, hire a local guide",
   wildlife: "Morning safari — book permits online in advance",
+  waterfall: "Walk to the falls and viewpoints; stay behind the railings in heavy rain",
+  lake: "Lakeside walk, boating where allowed, and a slow lunch by the water",
   city: "Old city walk, local food and a museum or two",
 };
 

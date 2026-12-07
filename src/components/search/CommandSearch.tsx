@@ -10,7 +10,7 @@ import { getState, logEvent, openSearch, selectPlace, useStore } from "@/lib/sto
 type Engine = typeof import("@/lib/search");
 type Index = ReturnType<Engine["buildIndex"]>;
 
-const INTENTS = ["kille pune javal", "beach weekend", "trek 1 day", "dev darshan"];
+const INTENTS = ["forts near pune", "beaches near mumbai", "waterfalls", "temples near nashik", "trek"];
 
 function readRecent(): string[] {
   try {
@@ -110,7 +110,7 @@ export function CommandSearch({ docs }: { docs: SearchDoc[] }) {
         className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-hairline bg-surface px-4 text-left text-[14px] text-muted shadow-soft transition-shadow duration-150 hover:shadow-lift sm:max-w-md"
       >
         <Search size={16} aria-hidden className="shrink-0" />
-        <span className="truncate">Search Lonavala, kille, beach…</span>
+        <span className="truncate">Search Lonavala, forts, beaches…</span>
         <kbd className="ml-auto hidden rounded-md border border-hairline px-1.5 text-[11px] sm:inline">⌘K</kbd>
       </button>
 
@@ -142,7 +142,7 @@ export function CommandSearch({ docs }: { docs: SearchDoc[] }) {
                     setActive((a) => Math.max(a - 1, 0));
                   } else if (e.key === "Enter" && list[active]) choose(list[active]);
                 }}
-                placeholder="Place, kille, beach, लोणावळा…"
+                placeholder="Place, forts, beaches, लोणावळा…"
                 className="h-14 flex-1 bg-transparent text-[16px] outline-none"
                 role="combobox"
                 aria-expanded="true"

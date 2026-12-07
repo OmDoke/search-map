@@ -21,9 +21,12 @@ describe("search", () => {
     expect(top("लोणावळा")).toBe("lonavala");
   });
 
-  it("understands intent queries", () => {
-    const r = search(ms, docs, "kille pune javal", "mumbai");
-    expect(r.every((d) => d.category === "fort")).toBe(true);
-    expect(["sinhagad", "purandar", "rajgad", "torna"]).toContain(r[0].slug);
+  it("understands intent queries in English and Marathi", () => {
+    for (const q of ["kille pune javal", "forts near pune"]) {
+      const r = search(ms, docs, q, "mumbai");
+      expect(r.every((d) => d.category === "fort" || d.tags.includes("fort"))).toBe(true);
+      expect(["sinhagad", "purandar", "rajgad", "torna", "malhargad"]).toContain(r[0].slug);
+    }
+    expect(search(ms, docs, "मंदिर", "pune").every((d) => d.category === "religious" || d.tags.includes("temple"))).toBe(true);
   });
 });

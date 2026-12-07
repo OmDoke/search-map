@@ -1,7 +1,7 @@
 export type Category = "city" | "tourist" | "fort" | "religious";
 export type Label = "high" | "medium" | "low";
 export type SignalKey = "wiki" | "own" | "trends" | "weather" | "holiday" | "community";
-export type Filter = "all" | "fort" | "beach" | "religious" | "trek" | "city";
+export type Filter = "all" | "fort" | "beach" | "temple" | "hill" | "trek" | "water" | "heritage" | "wildlife" | "city";
 export type Crowd = "kami" | "madhyam" | "jast";
 
 export type Place = {
@@ -15,6 +15,7 @@ export type Place = {
   lng: number;
   wiki: string;
   aliases: string[];
+  about: string;
 };
 
 export type Breakdown = { key: SignalKey; value: number; weight: number };

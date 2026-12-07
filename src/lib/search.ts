@@ -32,8 +32,12 @@ export function normalize(s: string) {
 
 const FILTER_WORDS: Record<string, Filter> = {
   kille: "fort", killa: "fort", fort: "fort", forts: "fort", gad: "fort", "किल्ला": "fort", "किल्ले": "fort",
-  beach: "beach", beaches: "beach", samudra: "beach", kinara: "beach", "समुद्र": "beach", "बीच": "beach",
-  dev: "religious", mandir: "religious", temple: "religious", darshan: "religious", "देव": "religious", "मंदिर": "religious",
+  beach: "beach", beaches: "beach", "समुद्रकिनारा": "beach", samudra: "beach", kinara: "beach", "समुद्र": "beach", "बीच": "beach",
+  dev: "temple", mandir: "temple", temple: "temple", temples: "temple", darshan: "temple", "देव": "temple", "मंदिर": "temple", "मंदिरे": "temple",
+  hill: "hill", hills: "hill", "hill-station": "hill", ghat: "hill",
+  waterfall: "water", waterfalls: "water", dhabdhaba: "water", lake: "water", dam: "water", "धबधबा": "water",
+  caves: "heritage", leni: "heritage", heritage: "heritage", "लेणी": "heritage",
+  wildlife: "wildlife", safari: "wildlife", tiger: "wildlife", jungle: "wildlife",
   trek: "trek", trekking: "trek", hike: "trek", "ट्रेक": "trek",
   city: "city", shahar: "city", "शहर": "city",
 };

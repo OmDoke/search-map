@@ -5,9 +5,9 @@ import { useState } from "react";
 import { browserClient, communityEnabled } from "@/lib/supabase-browser";
 
 const GROUPS = [
-  { kind: "crowd", label: "Gardi", options: [["kami", "Kami"], ["madhyam", "Madhyam"], ["jast", "Jast"]] },
-  { kind: "weather", label: "Weather", options: [["unh", "Unh"], ["paus", "Paus"], ["dhuke", "Dhuke"]] },
-  { kind: "road", label: "Road", options: [["clear", "Clear"], ["traffic", "Traffic"]] },
+  { kind: "crowd", label: "Crowd", mr: "गर्दी", options: [["kami", "Low", "कमी"], ["madhyam", "Medium", "मध्यम"], ["jast", "High", "जास्त"]] },
+  { kind: "weather", label: "Weather", mr: "हवामान", options: [["unh", "Sunny", "ऊन"], ["paus", "Rain", "पाऊस"], ["dhuke", "Fog", "धुके"]] },
+  { kind: "road", label: "Road", mr: "रस्ता", options: [["clear", "Clear", "मोकळा"], ["traffic", "Traffic", "ट्रॅफिक"]] },
 ] as const;
 
 type Step = "closed" | "pick" | "email" | "otp" | "busy" | "done" | "error";
@@ -91,9 +91,12 @@ export function ReportSheet({ slug, name }: { slug: string; name: string }) {
       {step === "pick" &&
         GROUPS.map((g) => (
           <fieldset key={g.kind}>
-            <legend className="mb-2 text-[13px] font-medium">{g.label}</legend>
+            <legend className="mb-2 text-[13px] font-medium">
+              <span className="en-only">{g.label}</span>
+              <span className="mr-only deva">{g.mr}</span>
+            </legend>
             <div className="flex flex-wrap gap-2">
-              {g.options.map(([v, l]) => (
+              {g.options.map(([v, l, m]) => (
                 <button
                   key={v}
                   type="button"
@@ -101,7 +104,8 @@ export function ReportSheet({ slug, name }: { slug: string; name: string }) {
                   className={chip(picks[g.kind] === v)}
                   onClick={() => setPicks((p) => ({ ...p, [g.kind]: v }))}
                 >
-                  {l}
+                  <span className="en-only">{l}</span>
+                  <span className="mr-only deva">{m}</span>
                 </button>
               ))}
             </div>
