@@ -12,6 +12,8 @@ const readJson = async <T>(f: string, fallback: T): Promise<T> =>
 
 type History = Record<string, Record<string, number>>;
 
+const NO_PAGE_PERCENTILE = 0.15;
+
 function sum(v: DailyViews, from: number, to: number) {
   return v.slice(from, to).reduce((s, d) => s + d.views, 0);
 }
@@ -67,11 +69,24 @@ async function main() {
     .sort((a, b) => (a[1] as number) - (b[1] as number))
     .map(([k]) => k);
 
+  const ratios = Object.fromEntries(
+    places.map((p) => {
+      const v = wiki[p.slug];
+      return [p.slug, v && v.length >= 14 ? (sum(v, -7, v.length) + 1) / (sum(v, -14, -7) + 1) : null];
+    }),
+  );
+  const nearestRatio = (p: Place) =>
+    places
+      .filter((q) => ratios[q.slug] !== null)
+      .map((q) => ({ r: ratios[q.slug] as number, d: Math.hypot(q.lat - p.lat, q.lng - p.lng) }))
+      .sort((a, b) => a.d - b.d)[0]?.r ?? null;
+
   const out: Record<string, PlaceSignals> = {};
   for (const p of places) {
     const views = wiki[p.slug];
-    const ratio = views && views.length >= 14 ? (sum(views, -7, views.length) + 1) / (sum(views, -14, -7) + 1) : null;
-    const pct = ranked.length > 1 ? ranked.indexOf(p.slug) / (ranked.length - 1) : 0.5;
+    const pageRatio = ratios[p.slug];
+    const ratio = pageRatio ?? (wikiOk ? nearestRatio(p) : null);
+    const pct = pageRatio === null ? NO_PAGE_PERCENTILE : ranked.length > 1 ? ranked.indexOf(p.slug) / (ranked.length - 1) : 0.5;
     const days = weather?.[p.slug] ?? [];
     const fit = weatherFit(days, p.tags);
     const comm = community?.[p.slug] ?? null;
@@ -87,7 +102,7 @@ async function main() {
       ...result,
       breakdown: result.breakdown.map((b) => ({ ...b, value: +b.value.toFixed(3), weight: +b.weight.toFixed(3) })),
       trend: views ? views.slice(-7).map((d) => d.views) : [],
-      weekGrowth: ratio === null ? null : +(ratio - 1).toFixed(3),
+      weekGrowth: pageRatio === null ? null : +(pageRatio - 1).toFixed(3),
       weather: days,
       weatherFit: fit === null ? null : +fit.toFixed(3),
       community: comm,

@@ -20,6 +20,10 @@ export async function fetchWikiViews(places: Place[], start: string, end: string
   const ymd = (d: string) => d.replaceAll("-", "");
   const out: Record<string, DailyViews | null> = {};
   for (const p of places) {
+    if (!p.wiki) {
+      out[p.slug] = null;
+      continue;
+    }
     const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(p.wiki)}/daily/${ymd(start)}/${ymd(end)}`;
     const json = (await getJson(url)) as { items?: { timestamp: string; views: number }[] } | null;
     if (!json?.items) {
