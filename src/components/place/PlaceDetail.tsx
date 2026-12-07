@@ -1,4 +1,4 @@
-import { CATEGORY_LABEL, CROWD_TEXT, LABEL_TEXT } from "@/lib/labels";
+import { bestTime, CATEGORY_LABEL, CROWD_TEXT, LABEL_TEXT } from "@/lib/labels";
 import { formatDay, formatTime } from "@/lib/dates";
 import { SIGNAL_NAMES } from "@/lib/score";
 import type { PlaceView } from "@/lib/types";
@@ -37,6 +37,10 @@ export function PlaceDetail({ place: p, meta, headingLevel = 2 }: { place: Place
       <H className="mt-1 font-display text-[40px] leading-[1.05]">
         <PlaceName name={p.name} mr={p.mr} sub />
       </H>
+      <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{p.about}</p>
+      <p className="mt-1 text-[13px] text-muted">
+        <span className="font-medium text-ink">Best time:</span> {bestTime(p.category, p.tags)}
+      </p>
 
       <div className="mt-5 flex items-center gap-4">
         <ScoreRing score={p.score} label={p.label} size={88} />
