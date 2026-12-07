@@ -17,7 +17,7 @@ switch features on when their env vars exist (see `.env.example`). See DECISIONS
 | What | How |
 |---|---|
 | `/`, `/weekend`, `/how-it-works`, `/privacy` | Static (Server Components), data imported from `snapshot.json` |
-| `/place/[slug]` ×52 + OG images | `generateStaticParams`, static |
+| `/place/[slug]` ×166 + OG images, `/guides`, `/guides/[slug]` | `generateStaticParams`, static |
 | `/api/places` | Static JSON, `s-maxage=900, stale-while-revalidate=3600` |
 | `/api/events`, `/api/report`, `/api/alerts`, `/api/account` | Dynamic, rate-limited |
 | Map (MapLibre ~300KB gz + worker) | `next/dynamic({ssr:false})` after `requestIdleCallback` |
@@ -46,7 +46,7 @@ src/
     store.ts           tiny client store (city, selected place, search open)
     server.ts          Supabase admin client, auth from bearer token, rate limit (Upstash or in-memory)
     supabase-browser.ts  lazy client for email OTP
-  data/                places.json (52), holidays.json, snapshot.json, history.json
+  data/                places.json (166), holidays.json, snapshot.json, history.json
 ingest/                run.ts, sources.ts (Wikimedia, Open-Meteo), supabase.ts (own, community, alerts)
 supabase/schema.sql    search_events, community_reports, alerts (RLS on, service-role only)
 scripts/               budget.mjs (JS budget), copy-maplibre-worker.mjs (postinstall)
@@ -54,7 +54,7 @@ public/                maharashtra.geojson (OSM, simplified), maplibre-gl-worker
 ```
 
 ## 4. Data
-- `places.json`: slug, name, mr, category (city|tourist|fort|religious), tags (beach, trek, hill…), district, lat, lng, wiki title, aliases.
+- `places.json`: slug, name, mr, category (city|tourist|fort|religious), tags (beach, trek, hill…), district, lat, lng, wiki title (canonical, may be empty), aliases, about (one-line description).
 - `snapshot.json`: per place score, label, signalsUsed, breakdown, 7-day trend, weekGrowth, weekend weather, weatherFit, community; plus weekend dates, sources on/off, long weekend, accuracy.
 - `history.json`: daily scores for 60 days (for the accuracy card).
 - Postgres (optional): `search_events` (anonymous), `community_reports` (user_id, kind, value, flagged), `alerts` (email, threshold, unsubscribe token).

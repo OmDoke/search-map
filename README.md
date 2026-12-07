@@ -1,6 +1,6 @@
 # search-map
 
-Live weekend-demand map for Maharashtra: predicts weekend travel from Mon–Fri signals. 52 cities, getaways, forts and temples, each with an estimated Weekend Score, weather and a 1-day plan.
+Live weekend-demand map for Maharashtra: predicts weekend travel from Mon–Fri signals. 166 forts, beaches, temples, hill stations, waterfalls, heritage sites and cities, each with an estimated Weekend Score, weather and a 1-day plan.
 
 ## Run locally
 

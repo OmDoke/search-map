@@ -30,7 +30,7 @@ No blue anywhere. Check WCAG AA: saffron on ivory fails for small text, so use i
 |---|---|---|---|
 | 1 | **Top bar** (sticky, 56px) | logo, search pill "Search Lonavala, kille, beach… ⌘K", city select, EN/मराठी | search is the #1 action; always reachable |
 | 2 | **Weekend hero strip** | serif "This weekend in Maharashtra", "Sat 12 – Sun 13 Dec", "Updated 12:15 · next 12:30", Estimated chip | tells you in 2 seconds what the site is and that it's live |
-| 3 | **Filter chips** | All · Kille · Beach · Dev · Trek · City (+ count) | one-tap browsing, no typing |
+| 3 | **Filter chips** | All · Forts · Beaches · Temples · Hill stations · Treks · Waterfalls & lakes · Heritage · Wildlife · Cities (+ count); Marathi labels via the toggle | one-tap browsing, no typing |
 | 4 | **Map + list split** | desktop: map 60% left, ranked list 40% right, hover syncs both. Mobile: map 55vh plus a draggable bottom sheet list | the proven Airbnb pattern; map = wow, list = decision |
 | 5 | **Bento grid** | Hottest place (2×2, big score ring) · Top 5 near you · Weekend weather · Long-weekend alert · Community pulse (P4) | scannable, premium look, many reasons to scroll |
 | 6 | **Top 10 Maharashtra** | rank, name, category icon, score ring, ▲▼ vs last week, distance from the selected city | leaderboards are sticky and shareable |

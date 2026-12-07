@@ -37,18 +37,22 @@ CSS-in-JS, moment/lodash, icon fonts, client-side calls to third-party APIs, pyt
 - Weekend Score must work with any signal missing: renormalize the weights and show "Based on N signals".
 - Show attribution: "Weather data by Open-Meteo.com" (CC BY 4.0), © OpenStreetMap contributors, Wikimedia.
 - Third-party APIs are called **only** from the ingestion worker, never from the browser or a user request.
-- Languages: English + Marathi (Roman and Devanagari). Search must accept aliases like `lonavla / lonavale / लोणावळा`.
+- Languages: UI copy is plain English (Forts, Temples, Low crowd — never Roman Marathi like "Kille", "Dev", "Gardi");
+  Marathi appears in Devanagari via the EN/मराठी toggle. Search still accepts Roman Marathi and aliases like `kille`, `lonavle`, `लोणावळा`.
+- Every place needs an `about` line (own words, factual, no copying from Wikipedia) and a canonical `wiki` title (or "" if none).
+- SEO: every page has a unique title/description; place pages emit `TouristAttraction` JSON-LD + breadcrumbs; guides emit `ItemList`.
 - Privacy (DPDP Act 2023): no location or phone stored without consent. Search events are anonymous.
 
 ## UI sections (home page, top → bottom). Details in DESIGN.md
 1. **Top bar**: logo · Command search (⌘K or `/`) · city selector (Pune/Mumbai/…) · language toggle
 2. **Weekend hero strip**: serif headline "This weekend in Maharashtra" · Sat–Sun dates · Last updated · Estimated chip
-3. **Filter chips**: All · Kille · Beach · Dev · Trek · City (sticky under the top bar)
+3. **Filter chips** (English in the UI, Marathi via the toggle): All · Forts · Beaches · Temples · Hill stations · Treks · Waterfalls & lakes · Heritage · Wildlife · Cities (sticky under the top bar)
 4. **Map + list split** (Airbnb pattern): desktop map 60% / ranked list 40%; mobile map with a bottom sheet list
 5. **Bento grid**: Top 5 near you · Hottest place (big score ring) · Weather this weekend · Long-weekend alert · Community pulse (Phase 4)
 6. **Maharashtra Top 10**: ranked rows with score ring, trend arrow, category, distance
 7. **Place detail drawer** (right panel on desktop, bottom sheet on mobile): score ring, label, 7-day sparkline, why it's trending, 3-day weather, actions (Plan · Travel · Stay · Share on WhatsApp)
-8. **How the score works / trust footer**: signals explained, sources, attribution, Accuracy card (Beta)
+8. **Plan by city**: links to popular `/guides/*` pages (forts near Pune, beaches near Mumbai…)
+9. **How the score works / trust footer**: signals explained, sources, attribution, Accuracy card (Beta)
 
 Every data section needs 4 states: **loading skeleton, empty, error ("data is a little late"), offline.**
 

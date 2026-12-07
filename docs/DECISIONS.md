@@ -83,6 +83,16 @@ Decision: report login uses Supabase email one-time codes. `vercel.json` sets `r
 Why: SMS needs a paid provider (Twilio/Vonage/MessageBird) plus Indian DLT registration; email OTP is free. Same-region function + DB keeps API calls fast.
 Revisit when: spam via throwaway emails becomes a problem. Then add phone OTP (MSG91/Twilio) as a second step.
 
+**D-019 — 166 places, English UI words, SEO guides** · 2026-12-07 · Accepted
+Decision:
+- Expand from 52 to 166 places: 47 forts, 38 temples (all 8 Ashtavinayak), 31 beaches, 12 cities, plus hill stations, waterfalls, lakes, caves and wildlife.
+- Every Wikipedia title is checked against the Wikipedia API; coordinates come from Wikipedia/Wikidata (a few set by hand).
+- UI labels are plain English ("Temples", not "Dev"; "Forts", not "Kille"), with Marathi shown in Devanagari via the toggle. Search still understands Roman Marathi.
+- Each place has an `about` line, and the place page shows best time + distance from Pune/Mumbai/Nashik.
+- Add `/guides/[type]-near-[city]` pages (forts near Pune, beaches near Mumbai, …) and JSON-LD (TouristAttraction, ItemList, BreadcrumbList, WebSite).
+Why: the user asked for a complete list and clear English labels; guides match what people type into Google, and structured data helps Google understand each place.
+Places with no Wikipedia page borrow the growth trend of the nearest place, at a low popularity percentile (0.15), so they don't jump to the top on weather alone.
+
 ---
 ### Open questions
 - Q3: Final domain + brand name.
