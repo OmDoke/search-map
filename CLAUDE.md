@@ -44,7 +44,9 @@ CSS-in-JS, moment/lodash, icon fonts, client-side calls to third-party APIs, pyt
 - Privacy (DPDP Act 2023): no location or phone stored without consent. Search events are anonymous.
 
 ## UI sections (home page, top → bottom). Details in DESIGN.md
-1. **Top bar**: logo · Command search (⌘K or `/`) · city selector (Pune/Mumbai/…) · language toggle
+1. **Top bar**: logo · Command search (⌘K or `/`) · desktop nav links (Map · Guides · This weekend) · city selector · language toggle.
+   Navigation: no hamburger menu (only 3 destinations). Mobile uses a bottom tab bar (Map · Guides · Weekend · Search);
+   detail pages (place, guide) get a "← Back" button that returns to the previous in-app page, or to the parent page when opened from outside.
 2. **Weekend hero strip**: serif headline "This weekend in Maharashtra" · Sat–Sun dates · Last updated · Estimated chip
 3. **Filter chips** (English in the UI, Marathi via the toggle): All · Forts · Beaches · Temples · Hill stations · Treks · Waterfalls & lakes · Heritage · Wildlife · Cities (sticky under the top bar)
 4. **Map + list split** (Airbnb pattern): desktop map 60% / ranked list 40%; mobile map with a bottom sheet list

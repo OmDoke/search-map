@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { BackButton } from "@/components/layout/BackButton";
 import { PlaceDetail } from "@/components/place/PlaceDetail";
 import { PlaceLink } from "@/components/place/PlaceLink";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,7 +33,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function PlacePage({ params }: Props) {
+function PageSkeleton() {
+  return (
+    <div className="py-8" aria-busy="true">
+      <div className="skeleton h-4 w-40 rounded" />
+      <div className="mt-4 max-w-2xl space-y-4 rounded-card border border-hairline bg-surface p-5 sm:p-8">
+        <div className="skeleton h-10 w-2/3 rounded-xl" />
+        <div className="skeleton h-5 w-full rounded" />
+        <div className="skeleton h-24 rounded-2xl" />
+        <div className="skeleton h-40 rounded-2xl" />
+      </div>
+    </div>
+  );
+}
+
+export default function PlacePage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <PlaceContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PlaceContent({ params }: Props) {
   const p = getPlace((await params).slug);
   if (!p) notFound();
   const meta = { generatedAt: snapshot.generatedAt, nextUpdateAt: snapshot.nextUpdateAt };
@@ -47,12 +71,15 @@ export default async function PlacePage({ params }: Props) {
         ])}
       />
       <article className="max-w-2xl">
-        <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
-          <Link href="/" className="font-medium text-forest">
-            Map
-          </Link>{" "}
-          / <Link href="/guides" className="hover:text-ink">Guides</Link> / <span>{p.name}</span>
-        </nav>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <BackButton fallback="/" />
+          <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+            <Link href="/" className="hover:text-ink">
+              Map
+            </Link>{" "}
+            / <Link href="/guides" className="hover:text-ink">Guides</Link> / <span className="text-ink">{p.name}</span>
+          </nav>
+        </div>
         <div className="mt-4 rounded-card border border-hairline bg-surface p-5 shadow-soft sm:p-8">
           <PlaceDetail place={p} meta={meta} headingLevel={1} />
         </div>

@@ -56,6 +56,16 @@ export function openSearch(open: boolean) {
   set({ searchOpen: open });
 }
 
+let pagesSeen = 0;
+
+export function notePageView() {
+  pagesSeen++;
+}
+
+export function canGoBack() {
+  return pagesSeen > 1;
+}
+
 export function getState() {
   return state;
 }

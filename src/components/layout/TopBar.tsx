@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { DesktopNav } from "./NavLinks";
 import { searchDocs } from "@/lib/data";
 import { CommandSearch } from "../search/CommandSearch";
 import { TopBarControls } from "./TopBarControls";
@@ -14,6 +16,9 @@ export function TopBar() {
           <span className="hidden font-display text-[22px] leading-none sm:inline">Weekend Map</span>
         </Link>
         <CommandSearch docs={searchDocs} />
+        <Suspense fallback={null}>
+          <DesktopNav />
+        </Suspense>
         <TopBarControls />
       </div>
     </header>

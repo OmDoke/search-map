@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { BackButton } from "@/components/layout/BackButton";
 import { PlaceLink } from "@/components/place/PlaceLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Estimated } from "@/components/ui/Estimated";
@@ -31,7 +33,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function GuidePage({ params }: Props) {
+function PageSkeleton() {
+  return (
+    <div className="space-y-3 py-10" aria-busy="true">
+      <div className="skeleton h-4 w-48 rounded" />
+      <div className="skeleton h-12 w-2/3 rounded-xl" />
+      <div className="skeleton h-5 w-full max-w-2xl rounded" />
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="skeleton h-28 rounded-card" />
+      ))}
+    </div>
+  );
+}
+
+export default function GuidePage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <GuideContent params={params} />
+    </Suspense>
+  );
+}
+
+async function GuideContent({ params }: Props) {
   const g = getGuide((await params).slug);
   if (!g) notFound();
   const city = CITIES[g.city];
@@ -48,12 +71,15 @@ export default async function GuidePage({ params }: Props) {
           { name: g.title, path: `/guides/${g.slug}` },
         ])}
       />
-      <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
-        <Link href="/" className="font-medium text-forest">
-          Map
-        </Link>{" "}
-        / <Link href="/guides" className="hover:text-ink">Guides</Link> / <span>{g.title}</span>
-      </nav>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <BackButton fallback="/guides" />
+        <nav aria-label="Breadcrumb" className="text-[13px] text-muted">
+          <Link href="/" className="hover:text-ink">
+            Map
+          </Link>{" "}
+          / <Link href="/guides" className="hover:text-ink">Guides</Link> / <span className="text-ink">{g.title}</span>
+        </nav>
+      </div>
       <h1 className="mt-3 max-w-3xl font-display text-[44px] leading-[1.02] sm:text-[56px]">{g.title}</h1>
       <p className="deva mt-1 text-[18px] text-muted" lang="mr">
         {g.type.mr} · {city.mr}

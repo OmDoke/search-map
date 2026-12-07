@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, Mukta } from "next/font/google";
+import { Suspense } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { MobileNav, MobileNavFallback, PageViewTracker } from "@/components/layout/NavLinks";
 import { TopBar } from "@/components/layout/TopBar";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_IN" },
 };
 
-export const viewport: Viewport = { themeColor: "#faf8f4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#faf8f4", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const LANG_SCRIPT = `try{var l=localStorage.getItem("sm-lang");if(l==="mr")document.documentElement.dataset.lang="mr"}catch(e){}`;
 
@@ -27,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: LANG_SCRIPT }} />
       </head>
-      <body className="min-h-dvh bg-canvas">
+      <body className="min-h-dvh bg-canvas pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-white">
           Skip to content
         </a>
@@ -36,6 +38,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <Suspense fallback={<MobileNavFallback />}>
+          <MobileNav />
+          <PageViewTracker />
+        </Suspense>
       </body>
     </html>
   );
