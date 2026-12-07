@@ -10,6 +10,9 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-1.5">
           <Link href="/weekend" className="hover:text-ink">This weekend&apos;s report</Link>
+          <Link href="/guides" className="hover:text-ink">Weekend guides</Link>
+          <Link href="/guides/forts-near-pune" className="hover:text-ink">Forts near Pune</Link>
+          <Link href="/guides/beaches-near-mumbai" className="hover:text-ink">Beaches near Mumbai</Link>
           <Link href="/how-it-works" className="hover:text-ink">How the score works</Link>
           <Link href="/privacy" className="hover:text-ink">Privacy</Link>
         </nav>
