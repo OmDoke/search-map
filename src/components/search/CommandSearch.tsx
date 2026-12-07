@@ -156,7 +156,7 @@ export function CommandSearch({ docs }: { docs: SearchDoc[] }) {
 
             {!dq.trim() && (
               <div className="flex flex-wrap gap-2 px-4 pt-3">
-                {[...recent, ...INTENTS].slice(0, 6).map((s) => (
+                {[...new Set([...recent, ...INTENTS])].slice(0, 6).map((s) => (
                   <button
                     key={s}
                     type="button"
