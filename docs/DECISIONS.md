@@ -93,6 +93,15 @@ Decision:
 Why: the user asked for a complete list and clear English labels; guides match what people type into Google, and structured data helps Google understand each place.
 Places with no Wikipedia page borrow the growth trend of the nearest place, at a low popularity percentile (0.15), so they don't jump to the top on weather alone.
 
+**D-020 — Free demand signals while the Trends alpha is pending** · 2026-12-08 · Accepted
+Decision:
+- The Wikipedia signal sums English, Marathi and Hindi page views. Titles come from Wikipedia language links (mr: 144 places, hi: 115).
+- Google Trends comes from SerpApi's free plan (250 searches/month): Maharashtra (IN-MH), last 30 days, run weekly on Thursday. Lonavala is in every request as an anchor so levels are comparable across batches. The result is cached in `trends.json` and treated as unavailable after 10 days.
+- The Trends step is skipped entirely without `SERPAPI_KEY`.
+Why: the official Google Trends API is invite-only (applied 2026-12-08). pytrends is archived and blocked. Local-language Wikipedia captures Marathi/Hindi readers we were missing.
+Revisit when: the Trends alpha is approved — swap SerpApi for the official API in `ingest/trends.ts`.
+Not chosen: pytrends and free scrapers (unreliable, may break Google's terms), GDELT/news mentions (weak travel signal). YouTube Data API and Search Console stay as later options.
+
 ---
 ### Open questions
 - Q3: Final domain + brand name.

@@ -18,7 +18,8 @@ later-phase features in early. Update the status column as you go.
    include `{{ .Token }}` in the body so users get a code, e.g. `Your Weekend Map code: {{ .Token }}`.
 3. Vercel → import repo (`vercel.json` pins functions to **`bom1` Mumbai**, the closest region to Pune) → add env vars from `.env.example`.
 4. GitHub → Settings → Secrets: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (+ `RESEND_API_KEY`, `ALERT_FROM_EMAIL` for alerts); Variables: `NEXT_PUBLIC_SITE_URL`.
-5. Optional: Upstash Redis (Mumbai region) for rate limiting; Resend for alert emails. The built-in Supabase mailer is rate-limited
+5. Optional: SerpApi free account → add `SERPAPI_KEY` as a GitHub secret to switch on weekly Google Trends.
+6. Optional: Upstash Redis (Mumbai region) for rate limiting; Resend for alert emails. The built-in Supabase mailer is rate-limited
    (a few emails/hour). When reports grow, set Resend as custom SMTP in Supabase → Auth → SMTP.
 
 Without any of these the site still runs; reports and alerts show "opening soon" / "not switched on yet".

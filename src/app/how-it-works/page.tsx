@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 const DETAIL: Record<SignalKey, string> = {
-  wiki: "Daily English Wikipedia page views for each place. We compare the last 7 days with the 7 before, and mix in how popular the place is overall.",
+  wiki: "Daily page views on English, Marathi and Hindi Wikipedia for each place. We compare the last 7 days with the 7 before, and mix in how popular the place is overall.",
   own: "Anonymous clicks on places in this site's search. It switches on once there is enough traffic.",
-  trends: "Google Trends growth. Optional — the official API is still limited, so the score never depends on it.",
+  trends: "Google search interest in Maharashtra, refreshed weekly (every Thursday). Optional — when it isn't available, the other signals carry the score.",
   weather: "Weekend forecast from Open-Meteo. Rain and heat lower the score; beaches are hit harder by rain.",
   holiday: "Maharashtra holiday calendar. A Friday or Monday holiday (long weekend) pushes demand up everywhere.",
   community: `Crowd reports from visitors in the last 24 hours. Counts only after ${MIN_COMMUNITY_REPORTS} reports for a place.`,

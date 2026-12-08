@@ -62,9 +62,9 @@ public/                maharashtra.geojson (OSM, simplified), maplibre-gl-worker
 ## 5. Weekend Score (`src/lib/score.ts`)
 ```
 signal (0..1)   weight   source
-wiki            0.25     0.6·growth(last 7d vs prev 7d) + 0.4·popularity percentile
+wiki            0.25     en+mr+hi Wikipedia views summed; 0.6·growth(last 7d vs prev 7d) + 0.4·popularity percentile
 own             0.25     click growth from search_events (needs ≥ 50 clicks / 14 days)
-trends          0.20     always null for now (optional)
+trends          0.20     Google Trends IN-MH via SerpApi, weekly (Thu), cached in src/data/trends.json; same formula as wiki
 weather         0.10     1 − 0.6·rain − heat(>35°) − extra rain penalty for beaches
 holiday         0.10     1 long weekend · 0.6 holiday on Sat/Sun · 0.3 normal
 community       0.10     crowd mode in last 24 h, only with ≥ 5 reports
@@ -76,7 +76,9 @@ Accuracy (Beta): for the last full weekend, Friday's score ≥ 50 is a hit if we
 
 ## 6. Ingestion
 `.github/workflows/ingest.yml`: cron `15 */3 * * *` → `pnpm ingest` → commit snapshot → Vercel redeploys.
-Wikimedia: one request per place, 350 ms apart, retry with backoff on 429, descriptive User-Agent.
+Wikimedia: one request per place per language (en, mr, hi), 350 ms apart, retry with backoff on 429, descriptive User-Agent.
+Marathi/Hindi titles come from `node scripts/wiki-langlinks.mjs` (re-run after adding places).
+Google Trends: only if `SERPAPI_KEY` is set. 5 terms per request (Lonavala as the fixed anchor + 4 places) → ~42 requests per weekly run, ~180/month, inside the free 250/month.
 Open-Meteo: a single batched multi-coordinate call. If weather fails, the last snapshot's weather for the same weekend is reused.
 Alerts: if `RESEND_API_KEY` is set, emails anyone whose place crossed their threshold (max once / 3 days).
 
