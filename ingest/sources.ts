@@ -16,28 +16,42 @@ async function getJson(url: string, tries = 4): Promise<unknown | null> {
 
 export type DailyViews = { date: string; views: number }[];
 
-export async function fetchWikiViews(places: Place[], start: string, end: string) {
+const WIKIS = [
+  { project: "en.wikipedia", title: (p: Place) => p.wiki },
+  { project: "mr.wikipedia", title: (p: Place) => p.wiki_mr },
+  { project: "hi.wikipedia", title: (p: Place) => p.wiki_hi },
+];
+
+async function articleViews(project: string, title: string, start: string, end: string) {
   const ymd = (d: string) => d.replaceAll("-", "");
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/${project}/all-access/user/${encodeURIComponent(title)}/daily/${ymd(start)}/${ymd(end)}`;
+  const json = (await getJson(url)) as { items?: { timestamp: string; views: number }[] } | null;
+  await sleep(350);
+  if (!json?.items) return null;
+  return new Map(json.items.map((i) => [`${i.timestamp.slice(0, 4)}-${i.timestamp.slice(4, 6)}-${i.timestamp.slice(6, 8)}`, i.views]));
+}
+
+export async function fetchWikiViews(places: Place[], start: string, end: string) {
   const out: Record<string, DailyViews | null> = {};
   for (const p of places) {
-    if (!p.wiki) {
+    const total = new Map<string, number>();
+    let found = false;
+    for (const w of WIKIS) {
+      const title = w.title(p);
+      if (!title) continue;
+      const got = await articleViews(w.project, title, start, end);
+      if (!got) continue;
+      found = true;
+      for (const [d, v] of got) total.set(d, (total.get(d) ?? 0) + v);
+    }
+    if (!found) {
       out[p.slug] = null;
       continue;
     }
-    const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(p.wiki)}/daily/${ymd(start)}/${ymd(end)}`;
-    const json = (await getJson(url)) as { items?: { timestamp: string; views: number }[] } | null;
-    if (!json?.items) {
-      out[p.slug] = null;
-    } else {
-      const got = new Map(
-        json.items.map((i) => [`${i.timestamp.slice(0, 4)}-${i.timestamp.slice(4, 6)}-${i.timestamp.slice(6, 8)}`, i.views]),
-      );
-      const last = [...got.keys()].sort().at(-1) ?? end;
-      const days: DailyViews = [];
-      for (let d = start; d <= last; d = addDays(d, 1)) days.push({ date: d, views: got.get(d) ?? 0 });
-      out[p.slug] = days;
-    }
-    await sleep(350);
+    const last = [...total.keys()].sort().at(-1) ?? end;
+    const days: DailyViews = [];
+    for (let d = start; d <= last; d = addDays(d, 1)) days.push({ date: d, views: total.get(d) ?? 0 });
+    out[p.slug] = days;
   }
   return out;
 }

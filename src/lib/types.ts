@@ -14,6 +14,8 @@ export type Place = {
   lat: number;
   lng: number;
   wiki: string;
+  wiki_mr: string;
+  wiki_hi: string;
   aliases: string[];
   about: string;
 };
