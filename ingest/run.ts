@@ -5,6 +5,11 @@ import type { Place, PlaceSignals, Snapshot } from "../src/lib/types";
 import { weatherFit } from "../src/lib/weather";
 import { fetchWeather, fetchWikiViews, type DailyViews } from "./sources";
 import { client, communityPulse, ownGrowth, sendAlerts } from "./supabase";
+import { loadTrends } from "./trends";
+
+try {
+  process.loadEnvFile(new URL("../.env.local", import.meta.url));
+} catch {}
 
 const DATA = new URL("../src/data/", import.meta.url);
 const readJson = async <T>(f: string, fallback: T): Promise<T> =>
@@ -60,6 +65,17 @@ async function main() {
   const db = client();
   const own = db ? await ownGrowth(db, now) : null;
   const community = db ? await communityPulse(db, now) : null;
+  const trends = await loadTrends(places, now);
+  const trendLevels = Object.entries(trends?.places ?? {})
+    .filter(([, v]) => v !== null)
+    .sort((a, b) => a[1]!.level - b[1]!.level)
+    .map(([k]) => k);
+  const trendsSignal = (slug: string) => {
+    const t = trends?.places[slug];
+    if (!t) return null;
+    const pct = trendLevels.length > 1 ? trendLevels.indexOf(slug) / (trendLevels.length - 1) : 0.5;
+    return wikiSignal(t.ratio, pct);
+  };
 
   const last7 = Object.fromEntries(
     Object.entries(wiki).map(([k, v]) => [k, v && v.length >= 14 ? sum(v, -7, v.length) : null]),
@@ -93,7 +109,7 @@ async function main() {
     const result = computeScore({
       wiki: wikiSignal(ratio, Math.max(0, pct)),
       own: own?.[p.slug] !== undefined ? growthToUnit(own[p.slug]) : null,
-      trends: null,
+      trends: trendsSignal(p.slug),
       weather: fit,
       holiday: holiday.value,
       community: communitySignal(comm),
@@ -119,7 +135,7 @@ async function main() {
     sources: {
       wiki: wikiOk,
       own: own !== null,
-      trends: false,
+      trends: trendLevels.length > 0,
       weather: weather !== null,
       holiday: true,
       community: community !== null && Object.values(community).some((c) => c.count >= 5),
@@ -133,13 +149,13 @@ async function main() {
   await writeFile(new URL("snapshot.json", DATA), JSON.stringify(snapshot) + "\n");
   await writeFile(new URL("history.json", DATA), JSON.stringify(history) + "\n");
 
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const sent = db
     ? await sendAlerts(db, Object.fromEntries(places.map((p) => [p.slug, { name: p.name, score: out[p.slug].score }])), site)
     : 0;
 
   const ok = Object.values(wiki).filter(Boolean).length;
-  console.log(`snapshot ${today} weekend=${weekend.sat} wiki=${ok}/${places.length} weather=${!!fresh} own=${!!own} alerts=${sent}`);
+  console.log(`snapshot ${today} weekend=${weekend.sat} wiki=${ok}/${places.length} weather=${!!fresh} trends=${trendLevels.length} own=${!!own} alerts=${sent}`);
 }
 
 main().catch((e) => {
